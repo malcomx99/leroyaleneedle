@@ -1,0 +1,12 @@
+{
+  "name": "leroyale-needle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LeRoyale Needle store with a manual order-approval workflow",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server/index.js",
+    "setup": "node server/setup.js",
+    "test": "node --test test/"
+  }
+}

@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوروايال نيدل – تطريز مخصص بالاسم | LeRoyale Needle</title>
+    <meta name="description" content="أوشحة تخرج، طقم مواليد، بطانيات، مناشف وأرواب، هوديز وهدايا مطرزة بالاسم بالعربي والإنجليزي.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/ui.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #b3262d;          /* tatreez red */
+            --primary-dark: #8c1c22;
+            --secondary: #6b4f3a;        /* warm brown text */
+            --dark: #2c2416;
+            --light: #fbf8f2;
+            --cream: #f6efe3;
+            --accent: #ecdcc8;
+            --gold: #d4a574;
+            --flower-pink: #d8869a;
+            --flower-green: #5f7a45;     /* olive green */
+            --palestine-green: #007a3d;
+            --heading-font: 'Amiri', 'Traditional Arabic', serif;
+            --body-font: 'Cairo', 'Tajawal', 'Segoe UI', sans-serif;
+            --nav-h: 88px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section[id] {
+            scroll-margin-top: calc(var(--nav-h) + 8px);
+        }
+
+        body {
+            font-family: var(--body-font);
+            color: var(--dark);
+            overflow-x: hidden;
+            background-color: var(--light);
+            line-height: 1.7;
+        }
+
+        html:not([lang="ar"]) {
+            --heading-font: 'Playfair Display', 'Amiri', Georgia, serif;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: var(--heading-font);
+        }
+
+        /* Tatreez (Palestinian cross-stitch) border band */
+        .tatreez-band {
+            height: 28px;
+            background-color: var(--cream);
+            background-repeat: repeat-x;
+            background-position: center;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='28' viewBox='0 0 32 28'%3E%3Cpath fill='%23b3262d' d='M12 0h3.4v3.4h-3.4zM8 4h3.4v3.4h-3.4zM16 4h3.4v3.4h-3.4zM4 8h3.4v3.4h-3.4zM20 8h3.4v3.4h-3.4zM0 12h3.4v3.4h-3.4zM24 12h3.4v3.4h-3.4zM4 16h3.4v3.4h-3.4zM20 16h3.4v3.4h-3.4zM8 20h3.4v3.4h-3.4zM16 20h3.4v3.4h-3.4zM12 24h3.4v3.4h-3.4z'/%3E%3Cpath fill='%23007a3d' d='M12 8h3.4v3.4h-3.4zM8 12h3.4v3.4h-3.4zM12 12h3.4v3.4h-3.4zM16 12h3.4v3.4h-3.4zM12 16h3.4v3.4h-3.4z'/%3E%3Cpath fill='%232c2416' d='M28 12h3.4v3.4h-3.4z'/%3E%3C/svg%3E");
+        }
+
+        .tatreez-band.on-white {
+            background-color: white;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1.2rem 2rem;
+            padding-top: calc(1.2rem + 6px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Palestinian flag colours: black / white / green stripes with a red triangle */
+        nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(to bottom, #111 0 33.3%, #fff 33.3% 66.6%, var(--palestine-green) 66.6% 100%);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+        }
+
+        nav::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            inset-inline-start: 0;
+            width: 22px;
+            height: 6px;
+            background: #c8102e;
+            clip-path: polygon(100% 0, 0 50%, 100% 100%);
+        }
+
+        html[dir="ltr"] nav::after {
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+
+        .lang-host {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            line-height: 1.2;
+        }
+
+        .logo svg {
+            width: 34px;
+            height: 34px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav ul a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            inset-inline-start: 0;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav ul a:hover::after {
+            width: 100%;
+        }
+
+        .cta-btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: var(--body-font);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        nav a.cta-btn,
+        nav a.cta-btn:hover {
+            color: white;
+        }
+
+        .cta-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(179, 38, 45, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            padding: 0.7rem 1.8rem;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: var(--body-font);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: var(--nav-h);
+            padding: 5.5rem 2rem 5rem;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(216,134,154,0.18), transparent 60%),
+                linear-gradient(135deg, #fbf8f2 0%, #f3e9da 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero .corner {
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            pointer-events: none;
+        }
+
+        .corner.tl { top: -10px; left: -10px; }
+        .corner.tr { top: -10px; right: -10px; transform: scaleX(-1); }
+        .corner.bl { bottom: -10px; left: -10px; transform: scaleY(-1); }
+        .corner.br { bottom: -10px; right: -10px; transform: scale(-1, -1); }
+
+        .float-rose {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.35;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-rose.r1 { width: 70px; height: 70px; top: 18%; left: 20%; }
+        .float-rose.r2 { width: 54px; height: 54px; top: 62%; right: 18%; animation-duration: 8s; }
+        .float-rose.r3 { width: 40px; height: 40px; top: 14%; right: 24%; animation-duration: 7s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(8deg); }
+        }
+
+        .hero-content {
+            max-width: 820px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .hero-welcome {
+            font-family: var(--heading-font);
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .hero h1 {
+            font-size: 3.6rem;
+            margin-bottom: 0.4rem;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero .hero-tagline {
+            display: inline-block;
+            font-size: 0.95rem;
+            color: var(--flower-green);
+            border: 1px dashed var(--flower-green);
+            border-radius: 50px;
+            padding: 0.3rem 1.4rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255,255,255,0.6);
+        }
+
+        .hero p.lead {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            line-height: 1.9;
+        }
+
+        .hero-search {
+            display: flex;
+            max-width: 520px;
+            margin: 0 auto 1.8rem;
+            background: white;
+            border: 2px solid var(--accent);
+            border-radius: 50px;
+            padding: 0.3rem;
+            box-shadow: 0 6px 20px rgba(44,36,22,0.08);
+        }
+
+        .hero-search:focus-within {
+            border-color: var(--primary);
+        }
+
+        .hero-search input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: none;
+            padding: 0.6rem 1.2rem;
+            font-family: var(--body-font);
+            font-size: 1rem;
+            color: var(--dark);
+            min-width: 0;
+        }
+
+        .hero-search button {
+            border: none;
+            background: var(--primary);
+            color: white;
+            border-radius: 50px;
+            padding: 0.6rem 1.6rem;
+            font-family: var(--body-font);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .hero-search button:hover {
+            background: var(--primary-dark);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Section titles */
+        .section-title {
+            text-align: center;
+            font-size: 2.6rem;
+            margin-bottom: 0.6rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            line-height: 1.3;
+        }
+
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 0.5rem;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -40 80 80'%3E%3Ccircle r='38' fill='%23a82b3d'/%3E%3Ccircle cx='0' cy='-24' r='17' fill='%23c23a4e'/%3E%3Ccircle cx='24' cy='0' r='17' fill='%23c23a4e'/%3E%3Ccircle cx='0' cy='24' r='17' fill='%23c23a4e'/%3E%3Ccircle cx='-24' cy='0' r='17' fill='%23c23a4e'/%3E%3Ccircle r='26' fill='%23c9455a'/%3E%3Cpath d='M0 0a6 6 0 0 1 6-6a12 12 0 0 1 12 12a18 18 0 0 1-18 18a24 24 0 0 1-24-24' fill='none' stroke='%23f6c3cb' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--palestine-green), var(--primary), #111);
+            margin: 0.8rem auto 0;
+            border-radius: 3px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--secondary);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Products Section */
+        .gallery {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .shop-toolbar {
+            position: sticky;
+            top: var(--nav-h);
+            z-index: 50;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(6px);
+            border: 1px solid var(--accent);
+            border-radius: 18px;
+            padding: 1rem 1.2rem;
+            box-shadow: 0 6px 20px rgba(44,36,22,0.08);
+        }
+
+        .toolbar-row {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+            position: relative;
+        }
+
+        .search-box svg {
+            position: absolute;
+            top: 50%;
+            inset-inline-start: 14px;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: var(--secondary);
+            pointer-events: none;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 2.6rem;
+            padding-inline-start: 2.8rem;
+            border: 2px solid var(--accent);
+            border-radius: 50px;
+            font-family: var(--body-font);
+            font-size: 1rem;
+            color: var(--dark);
+            background: var(--light);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(179, 38, 45, 0.1);
+            background: white;
+        }
+
+        .search-clear {
+            position: absolute;
+            top: 50%;
+            inset-inline-end: 10px;
+            transform: translateY(-50%);
+            border: none;
+            background: var(--accent);
+            color: var(--secondary);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+            display: none;
+        }
+
+        .search-clear.visible {
+            display: block;
+        }
+
+        .sort-select {
+            padding: 0.7rem 1.2rem;
+            border: 2px solid var(--accent);
+            border-radius: 50px;
+            font-family: var(--body-font);
+            font-size: 0.95rem;
+            color: var(--dark);
+            background: var(--light);
+            cursor: pointer;
+        }
+
+        .chips {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 0.9rem;
+            overflow-x: auto;
+            padding-bottom: 0.2rem;
+            scrollbar-width: thin;
+        }
+
+        .chip {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.3rem 1rem;
+            padding-inline-start: 0.4rem;
+            border: 2px solid var(--accent);
+            border-radius: 50px;
+            background: white;
+            font-family: var(--body-font);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .chip:not(:has(img)) {
+            padding: 0.55rem 1.1rem;
+        }
+
+        .chip img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .chip .count {
+            font-size: 0.78rem;
+            background: var(--cream);
+            color: var(--secondary);
+            border-radius: 50px;
+            padding: 0 0.5rem;
+        }
+
+        .chip:hover {
+            border-color: var(--primary);
+        }
+
+        .chip.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .chip.active .count {
+            background: rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        .result-info {
+            max-width: 1200px;
+            margin: 0 auto 1rem;
+            color: var(--secondary);
+            font-size: 0.95rem;
+        }
+
+        .category-group {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .category-heading {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.9rem;
+            color: var(--dark);
+            margin-bottom: 1.2rem;
+        }
+
+        .category-heading::after {
+            content: '';
+            flex: 1;
+            height: 28px;
+            background-repeat: repeat-x;
+            background-position: center;
+            background-size: 16px 14px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='28' viewBox='0 0 32 28'%3E%3Cpath fill='%23b3262d' d='M12 0h3.4v3.4h-3.4zM8 4h3.4v3.4h-3.4zM16 4h3.4v3.4h-3.4zM4 8h3.4v3.4h-3.4zM20 8h3.4v3.4h-3.4zM0 12h3.4v3.4h-3.4zM24 12h3.4v3.4h-3.4zM4 16h3.4v3.4h-3.4zM20 16h3.4v3.4h-3.4zM8 20h3.4v3.4h-3.4zM16 20h3.4v3.4h-3.4zM12 24h3.4v3.4h-3.4z'/%3E%3Cpath fill='%23007a3d' d='M12 8h3.4v3.4h-3.4zM8 12h3.4v3.4h-3.4zM12 12h3.4v3.4h-3.4zM16 12h3.4v3.4h-3.4zM12 16h3.4v3.4h-3.4z'/%3E%3Cpath fill='%232c2416' d='M28 12h3.4v3.4h-3.4z'/%3E%3C/svg%3E");
+            opacity: 0.8;
+        }
+
+        .category-heading .count {
+            font-family: var(--body-font);
+            font-size: 0.9rem;
+            color: var(--secondary);
+            background: var(--cream);
+            border-radius: 50px;
+            padding: 0.1rem 0.8rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .product {
+            background: var(--light);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(44,36,22,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            animation: slideIn 0.5s ease-out both;
+        }
+
+        .product:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(179,38,45,0.15);
+        }
+
+        .product-img {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-bottom: 4px double var(--accent);
+            cursor: zoom-in;
+            background: var(--cream);
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product:hover .product-img img {
+            transform: scale(1.06);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 12px;
+            inset-inline-start: 12px;
+            z-index: 2;
+            background: rgba(255,255,255,0.92);
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.15rem 0.8rem;
+            border-radius: 50px;
+            border: 1px solid var(--accent);
+        }
+
+        .product-info {
+            padding: 1.1rem 1.2rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            flex: 1;
+        }
+
+        .product-info h3 {
+            font-size: 1.35rem;
+            line-height: 1.35;
+            color: var(--dark);
+        }
+
+        .product-info p {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .product-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            margin-top: 0.6rem;
+        }
+
+        .price-tag {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .price-tag .amount {
+            font-size: 1.6rem;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .order-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0.5rem 1.1rem;
+            font-family: var(--body-font);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .order-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .no-results {
+            max-width: 560px;
+            margin: 2rem auto;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border: 2px dashed var(--accent);
+            border-radius: 18px;
+            color: var(--secondary);
+        }
+
+        .no-results h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results .btn-row {
+            margin-top: 1.2rem;
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Product dialog */
+        dialog.viewer {
+            border: none;
+            border-radius: 20px;
+            max-width: 820px;
+            width: calc(100% - 2rem);
+            padding: 0;
+            overflow: hidden;
+            margin: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+        }
+
+        dialog.viewer::backdrop {
+            background: rgba(44,36,22,0.7);
+        }
+
+        .viewer-body {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            background: white;
+        }
+
+        .viewer-body img {
+            width: 100%;
+            height: 100%;
+            max-height: 80vh;
+            object-fit: cover;
+            display: block;
+            background: var(--cream);
+        }
+
+        .viewer-text {
+            padding: 2rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .viewer-text h3 {
+            font-size: 1.8rem;
+            line-height: 1.3;
+        }
+
+        .viewer-text p {
+            color: var(--secondary);
+        }
+
+        .viewer-close {
+            position: absolute;
+            top: 10px;
+            inset-inline-end: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            color: var(--dark);
+            font-size: 1.3rem;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translate(-50%, 30px);
+            background: var(--dark);
+            color: white;
+            padding: 0.9rem 1.6rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s ease;
+            max-width: calc(100% - 2rem);
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* Heritage Section */
+        .heritage {
+            padding: 5rem 2rem;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .heritage-text {
+            max-width: 780px;
+            margin: 0 auto 3rem;
+            text-align: center;
+            color: var(--secondary);
+            line-height: 2;
+            font-size: 1.1rem;
+        }
+
+        .heritage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .heritage-item {
+            text-align: center;
+            background: white;
+            border-radius: 16px;
+            padding: 1.8rem 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--primary);
+        }
+
+        .heritage-item:nth-child(2) { border-top-color: var(--flower-green); }
+        .heritage-item:nth-child(3) { border-top-color: var(--flower-pink); }
+
+        .heritage-item svg {
+            width: 90px;
+            height: 90px;
+            margin-bottom: 0.6rem;
+        }
+
+        .heritage-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .heritage-item p {
+            color: var(--secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* How to order */
+        .how {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #fbf8f2 0%, #f3e9da 100%);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            counter-reset: step;
+        }
+
+        .step {
+            background: white;
+            border-radius: 14px;
+            padding: 2.4rem 1.5rem 1.8rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            counter-increment: step;
+            border-top: 4px solid var(--primary);
+        }
+
+        .step::before {
+            content: counter(step);
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--heading-font);
+            font-size: 1.6rem;
+            font-weight: bold;
+            border: 4px solid var(--light);
+        }
+
+        .step-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .step h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .step p {
+            color: var(--secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .about-text p {
+            color: var(--secondary);
+            line-height: 1.9;
+            margin-bottom: 1rem;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 6px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .about-image svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #fbf8f2 0%, #f3e9da 100%);
+        }
+
+        .contact-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3,
+        .contact-form h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: var(--dark);
+        }
+
+        .contact-item {
+            margin-bottom: 1.6rem;
+        }
+
+        .contact-item strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-item p,
+        .contact-item a {
+            color: var(--secondary);
+        }
+
+        .contact-item .ltr {
+            direction: ltr;
+            unicode-bidi: embed;
+            display: inline-block;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            background: white;
+            padding: 1.8rem;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.35rem;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.7rem 0.9rem;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            font-family: var(--body-font);
+            font-size: 1rem;
+            color: var(--dark);
+            background: white;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(179, 38, 45, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-family: var(--body-font);
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(179, 38, 45, 0.3);
+        }
+
+        .form-hint {
+            font-size: 0.85rem;
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-arabic {
+            font-family: var(--heading-font);
+            font-size: 1.9rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: start;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 0.8rem;
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .footer-section p {
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            :root {
+                --nav-h: 112px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 0.4rem 1rem;
+                padding: 0.8rem 1rem;
+                padding-top: calc(0.8rem + 6px);
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .logo svg {
+                width: 28px;
+                height: 28px;
+            }
+
+            nav ul {
+                order: 3;
+                width: 100%;
+                gap: 1.2rem;
+                overflow-x: auto;
+                font-size: 0.92rem;
+                white-space: nowrap;
+                padding-bottom: 0.2rem;
+            }
+
+            nav ul a::after {
+                display: none;
+            }
+
+            nav .cta-btn {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .hero .corner {
+                width: 150px;
+                height: 150px;
+                opacity: 0.8;
+            }
+
+            .float-rose { display: none; }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .gallery,
+            .heritage,
+            .how,
+            .about,
+            .contact {
+                padding: 3.5rem 1rem;
+            }
+
+            .contact-wrapper,
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .shop-toolbar {
+                padding: 0.8rem;
+                border-radius: 14px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.9rem;
+            }
+
+            .product-info {
+                padding: 0.8rem;
+            }
+
+            .product-info h3 {
+                font-size: 1.1rem;
+            }
+
+            .product-info p {
+                display: none;
+            }
+
+            .product-bottom {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .price-tag .amount {
+                font-size: 1.4rem;
+            }
+
+            .viewer-body {
+                grid-template-columns: 1fr;
+            }
+
+            .viewer-body img {
+                max-height: 45vh;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Shared SVG artwork (roses, leaves, tatreez patterns) used across the page -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <!-- Rose, centred on 0,0 (radius 38) -->
+            <g id="rose">
+                <circle r="38" fill="#a82b3d"/>
+                <circle cx="0" cy="-24" r="17" fill="#c23a4e"/>
+                <circle cx="24" cy="0" r="17" fill="#c23a4e"/>
+                <circle cx="0" cy="24" r="17" fill="#c23a4e"/>
+                <circle cx="-24" cy="0" r="17" fill="#c23a4e"/>
+                <circle r="26" fill="#c9455a"/>
+                <path d="M0 0a6 6 0 0 1 6-6a12 12 0 0 1 12 12a18 18 0 0 1-18 18a24 24 0 0 1-24-24" fill="none" stroke="#f6c3cb" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Leaf, centred on 0,0 -->
+            <g id="leaf">
+                <path d="M-14 0C-8-9 8-9 14 0C8 9-8 9-14 0Z" fill="#6f8f5e"/>
+                <path d="M-14 0H14" stroke="#4f6e42" stroke-width="1"/>
+            </g>
+
+            <!-- Slim olive leaf, base at 0,0 pointing right -->
+            <path id="olive-leaf" d="M0 0C6-6 22-5 34 0C22 5 6 6 0 0Z" fill="#7d9160"/>
+
+            <!-- Jasmine flower, centred on 0,0 -->
+            <g id="jasmine">
+                <g fill="#fff" stroke="#d9cdb8" stroke-width="1.2">
+                    <ellipse cx="0" cy="-10" rx="5.5" ry="10"/>
+                    <ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(72)"/>
+                    <ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(144)"/>
+                    <ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(216)"/>
+                    <ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(288)"/>
+                </g>
+                <circle r="3" fill="#e8b84a"/>
+            </g>
+
+            <!-- Eight-pointed star in dashed "stitches", centred on 0,0 (radius ~65) -->
+            <g id="khatam" fill="none" stroke-width="5" stroke-dasharray="5 4" stroke-linecap="round">
+                <rect x="-46" y="-46" width="92" height="92" stroke="#b3262d"/>
+                <rect x="-46" y="-46" width="92" height="92" stroke="#007a3d" transform="rotate(45)"/>
+                <rect x="-26" y="-26" width="52" height="52" stroke="#2c2416" stroke-width="4"/>
+                <rect x="-26" y="-26" width="52" height="52" stroke="#b3262d" stroke-width="4" transform="rotate(45)"/>
+            </g>
+
+            <!-- Tatreez diamond border tile, 32 x 28 -->
+            <pattern id="tz" width="32" height="28" patternUnits="userSpaceOnUse">
+                <path fill="#b3262d" d="M12 0h3.4v3.4h-3.4zM8 4h3.4v3.4h-3.4zM16 4h3.4v3.4h-3.4zM4 8h3.4v3.4h-3.4zM20 8h3.4v3.4h-3.4zM0 12h3.4v3.4h-3.4zM24 12h3.4v3.4h-3.4zM4 16h3.4v3.4h-3.4zM20 16h3.4v3.4h-3.4zM8 20h3.4v3.4h-3.4zM16 20h3.4v3.4h-3.4zM12 24h3.4v3.4h-3.4z"/>
+                <path fill="#007a3d" d="M12 8h3.4v3.4h-3.4zM8 12h3.4v3.4h-3.4zM12 12h3.4v3.4h-3.4zM16 12h3.4v3.4h-3.4zM12 16h3.4v3.4h-3.4z"/>
+                <path fill="#2c2416" d="M28 12h3.4v3.4h-3.4z"/>
+            </pattern>
+
+            <!-- Corner garland of roses for the hero (drawn in a 270 x 270 box, anchored top-left) -->
+            <g id="garland">
+                <path d="M-10 30C70 25 120 70 130 140S170 235 260 255" fill="none" stroke="#6f8f5e" stroke-width="4" stroke-linecap="round"/>
+                <g>
+                    <use href="#leaf" transform="translate(32 34) rotate(-65) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(40 40) rotate(95) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(62 46) rotate(-55) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(66 52) rotate(85) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(104 76) rotate(-20) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(108 80) rotate(110) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(126 112) rotate(10) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(132 114) rotate(150) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(133 165) rotate(0) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(130 168) rotate(165) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(155 200) rotate(-20) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(160 204) rotate(120) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(205 236) rotate(-25) scale(1.3)"/>
+                    <use href="#leaf" transform="translate(210 240) rotate(110) scale(1.3)"/>
+                </g>
+                <use href="#jasmine" transform="translate(62 70) scale(0.9)"/>
+                <use href="#jasmine" transform="translate(150 120) scale(0.8)"/>
+                <use href="#jasmine" transform="translate(130 215) scale(0.8)"/>
+                <use href="#rose" transform="translate(22 32) scale(0.7)"/>
+                <use href="#rose" transform="translate(88 58) scale(0.55)"/>
+                <use href="#rose" transform="translate(128 140) scale(0.65)"/>
+                <use href="#rose" transform="translate(172 222) scale(0.5)"/>
+                <use href="#rose" transform="translate(244 252) scale(0.45)"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- Navigation -->
+    <nav>
+        <a class="logo" href="#home">
+            <svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#rose"/></svg>
+            <span data-i18n="brand">لوروايال نيدل</span>
+        </a>
+        <ul>
+            <li><a href="#home" data-i18n="nav.home">الرئيسية</a></li>
+            <li><a href="#gallery" data-i18n="nav.products">المنتجات</a></li>
+            <li><a href="#heritage" data-i18n="nav.heritage">تراثنا</a></li>
+            <li><a href="#how" data-i18n="nav.how">كيف تطلب</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">تواصل معنا</a></li>
+        </ul>
+        <div class="lang-host" id="langHost"></div>
+        <a class="cta-btn" href="https://ig.me/m/leroyaleneedle" target="_blank" rel="noopener" data-i18n="nav.order">اطلب الآن</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <svg class="corner tl" viewBox="0 0 270 270" aria-hidden="true"><use href="#garland"/></svg>
+        <svg class="corner tr" viewBox="0 0 270 270" aria-hidden="true"><use href="#garland"/></svg>
+        <svg class="corner bl" viewBox="0 0 270 270" aria-hidden="true"><use href="#garland"/></svg>
+        <svg class="corner br" viewBox="0 0 270 270" aria-hidden="true"><use href="#garland"/></svg>
+        <svg class="float-rose r1" viewBox="-40 -40 80 80" aria-hidden="true"><use href="#rose"/></svg>
+        <svg class="float-rose r2" viewBox="-40 -40 80 80" aria-hidden="true"><use href="#rose"/></svg>
+        <svg class="float-rose r3" viewBox="-40 -40 80 80" aria-hidden="true"><use href="#rose"/></svg>
+
+        <div class="hero-content">
+            <div class="hero-welcome" data-i18n="hero.welcome">أهلاً وسهلاً بكم</div>
+            <h1 data-i18n="hero.title">تطريز فاخر يحمل اسمك</h1>
+            <p class="subtitle" data-i18n="hero.subtitle">نحوّل الخيوط إلى هدايا لا تُنسى</p>
+            <div class="hero-tagline" data-i18n="hero.tagline">مستوحى من التطريز الفلسطيني · صُنع بحب للعائلة كلها</div>
+            <p class="lead" data-i18n="hero.lead">أوشحة تخرج، طقم مواليد، بطانيات، مناشف وأرواب، هوديز وهدايا مطرزة بالاسم، بالخط العربي أو الإنجليزي وبالتصميم اللي يعجبك.</p>
+
+            <form class="hero-search" id="heroSearch" role="search">
+                <input type="search" id="heroSearchInput" placeholder="ابحث عن منتج… مثال: وشاح تخرج، بطانية، روب" data-i18n-placeholder="hero.search.placeholder" aria-label="ابحث عن منتج" data-i18n-aria="hero.search.aria">
+                <button type="submit" data-i18n="hero.search.btn">بحث</button>
+            </form>
+
+            <div class="hero-buttons">
+                <a class="cta-btn" href="#gallery" data-i18n="hero.browse">تصفّح المنتجات</a>
+                <a class="btn-secondary" href="https://ig.me/m/leroyaleneedle" target="_blank" rel="noopener" data-i18n="hero.instagram">اطلب عبر إنستغرام</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="tatreez-band"></div>
+
+    <!-- Products Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title" data-i18n="shop.title">منتجاتنا</h2>
+        <p class="section-subtitle" data-i18n="shop.subtitle">كل قطعة تُطرَّز باسمك أو بالنص اللي تختاره · الأسعار بالدولار الكندي (CAD) وتبدأ من السعر المذكور</p>
+
+        <div class="shop-toolbar">
+            <div class="toolbar-row">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    <input type="search" id="searchInput" placeholder="ابحث عن منتج… (وشاح، بطانية، هودي، مصحف، towel…)" data-i18n-placeholder="shop.search.placeholder" aria-label="ابحث في المنتجات" data-i18n-aria="shop.search.aria" autocomplete="off">
+                    <button type="button" class="search-clear" id="searchClear" aria-label="مسح البحث" data-i18n-aria="shop.clear.aria">×</button>
+                </div>
+                <select class="sort-select" id="sortSelect" aria-label="ترتيب المنتجات" data-i18n-aria="shop.sort.aria">
+                    <option value="default" data-i18n="shop.sort.default">الترتيب: الافتراضي</option>
+                    <option value="asc" data-i18n="shop.sort.asc">السعر: الأقل أولاً</option>
+                    <option value="desc" data-i18n="shop.sort.desc">السعر: الأعلى أولاً</option>
+                </select>
+            </div>
+            <div class="chips" id="chips" role="tablist" aria-label="فئات المنتجات" data-i18n-aria="shop.chips.aria"></div>
+        </div>
+
+        <div class="result-info" id="resultInfo" aria-live="polite"></div>
+        <div id="productsRoot"></div>
+    </section>
+
+    <!-- Product viewer -->
+    <dialog class="viewer" id="viewer">
+        <button class="viewer-close" id="viewerClose" aria-label="إغلاق" data-i18n-aria="close">×</button>
+        <div class="viewer-body">
+            <img id="viewerImg" src="" alt="">
+            <div class="viewer-text">
+                <span class="product-tag" style="position:static; align-self:flex-start;" id="viewerCat"></span>
+                <h3 id="viewerName"></h3>
+                <p id="viewerDesc"></p>
+                <div class="price-tag" id="viewerPrice"></div>
+                <button class="cta-btn" id="viewerOrder" data-i18n="viewer.order">اطلب هذا المنتج</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="tatreez-band"></div>
+
+    <!-- Heritage Section -->
+    <section class="heritage" id="heritage">
+        <h2 class="section-title" data-i18n="heritage.title">جذورنا فلسطينية</h2>
+        <p class="heritage-text" data-i18n="heritage.text">
+            التطريز الفلسطيني فنٌّ عمره قرون، تحكي فيه الخيوط قصصاً تنتقل من الأمهات إلى البنات ومن الجدّات إلى الأحفاد.
+            وقد أُدرج عام 2021 على قائمة اليونسكو للتراث الثقافي غير المادي للإنسانية.
+            نحمل هذا التراث ومعه بستان من الورود إلى قطع تحكي قصة عائلتك.
+        </p>
+
+        <div class="heritage-grid">
+            <div class="heritage-item">
+                <svg viewBox="-75 -75 150 150" aria-hidden="true"><use href="#khatam"/></svg>
+                <h3 data-i18n="heritage.1.title">التطريز</h3>
+                <p data-i18n="heritage.1.text">زخارف الغرزة المصلّبة والنجمة الثمانية، تُطرَّز بعناية.</p>
+            </div>
+            <div class="heritage-item">
+                <svg viewBox="0 0 150 150" aria-hidden="true">
+                    <path d="M75 140C60 110 90 85 72 55S76 30 75 22" fill="none" stroke="#6b5a3a" stroke-width="3" stroke-linecap="round"/>
+                    <use href="#olive-leaf" transform="translate(70 120) rotate(-150) scale(1.1)"/>
+                    <use href="#olive-leaf" transform="translate(76 106) rotate(-30) scale(1.1)"/>
+                    <use href="#olive-leaf" transform="translate(76 86) rotate(-150) scale(1.1)"/>
+                    <use href="#olive-leaf" transform="translate(79 72) rotate(-30) scale(1.1)"/>
+                    <use href="#olive-leaf" transform="translate(72 54) rotate(-150) scale(1.1)"/>
+                    <use href="#olive-leaf" transform="translate(72 42) rotate(-30) scale(1.1)"/>
+                    <use href="#olive-leaf" transform="translate(74 30) rotate(-110) scale(1)"/>
+                    <g fill="#3d3340">
+                        <ellipse cx="60" cy="106" rx="4" ry="6"/>
+                        <ellipse cx="92" cy="96" rx="4" ry="6"/>
+                        <ellipse cx="62" cy="68" rx="4" ry="6"/>
+                    </g>
+                </svg>
+                <h3 data-i18n="heritage.2.title">غصن الزيتون</h3>
+                <p data-i18n="heritage.2.text">رمز السلام والجذور والأجيال التي سبقتنا.</p>
+            </div>
+            <div class="heritage-item">
+                <svg viewBox="-75 -75 150 150" aria-hidden="true">
+                    <use href="#leaf" transform="translate(-34 30) rotate(-30) scale(1.6)"/>
+                    <use href="#leaf" transform="translate(34 30) rotate(30) scale(1.6)"/>
+                    <use href="#rose" transform="translate(-26 24) scale(0.5)"/>
+                    <use href="#rose" transform="translate(28 22) scale(0.5)"/>
+                    <use href="#rose" transform="translate(0 -14) scale(0.7)"/>
+                    <use href="#jasmine" transform="translate(-44 -30) scale(0.9)"/>
+                    <use href="#jasmine" transform="translate(44 -30) scale(0.9)"/>
+                </svg>
+                <h3 data-i18n="heritage.3.title">الورد والياسمين</h3>
+                <p data-i18n="heritage.3.text">المحبة والعائلة والحديقة اللي يحلم فيها كل بيت.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="tatreez-band"></div>
+
+    <!-- How to order -->
+    <section class="how" id="how">
+        <h2 class="section-title" data-i18n="how.title">كيف تطلب؟</h2>
+        <p class="section-subtitle" data-i18n="how.subtitle">أربع خطوات بسيطة وتوصلك هديتك</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-icon">🌹</div>
+                <h3 data-i18n="how.1.title">اختر منتجك</h3>
+                <p data-i18n="how.1.text">تصفّح الفئات أو استخدم البحث، ثم اضغط «اطلب».</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">✍️</div>
+                <h3 data-i18n="how.2.title">خصّصه وأرسل الطلب</h3>
+                <p data-i18n="how.2.text">الاسم أو النص، الخط، لون الخيط وبياناتك. هذا طلب للمراجعة وليس دفعاً.</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">🧵</div>
+                <h3 data-i18n="how.3.title">نراجع ونوافق</h3>
+                <p data-i18n="how.3.text">نراجع طلبك ونحدد السعر النهائي، وبعد الموافقة يصلك رابط الدفع على واتساب.</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">🎁</div>
+                <h3 data-i18n="how.4.title">تدفع، نطرّز، ونسلّم</h3>
+                <p data-i18n="how.4.text">بعد تأكيد الدفع نبدأ التطريز وتتابع حالة طلبك خطوة بخطوة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title" data-i18n="about.title">عن لوروايال نيدل</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3 data-i18n="about.h3">مصنوعة بحب… ومطرّزة باسمك</h3>
+                <p data-i18n="about.p1">نؤمن أن الهدية الأجمل هي التي تحمل اسم من تحب. لذلك نطرّز كل قطعة بعناية بالاسم أو العبارة التي تختارها، بالخط العربي أو الإنجليزي.</p>
+                <p data-i18n="about.p2">من أوشحة التخرج وطقم المواليد إلى البطانيات والمناشف والأرواب والهوديز، نهتم بأدق التفاصيل لتصلك قطعة تبقى ذكرى لسنوات.</p>
+            </div>
+            <div class="about-image">
+                <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="نجمة تطريز محاطة بالورود">
+                    <defs>
+                        <linearGradient id="aboutBg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#fbe9ec"/>
+                            <stop offset="1" stop-color="#f3e9da"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="300" height="400" fill="url(#aboutBg)"/>
+                    <rect transform="translate(0 16)" width="300" height="28" fill="url(#tz)"/>
+                    <rect transform="translate(0 356)" width="300" height="28" fill="url(#tz)"/>
+                    <circle cx="150" cy="200" r="104" fill="#f7efe0" stroke="#b98b56" stroke-width="8"/>
+                    <use href="#khatam" transform="translate(150 200) scale(1.2)"/>
+                    <use href="#rose" transform="translate(150 200) scale(0.5)"/>
+                    <g>
+                        <use href="#leaf" transform="translate(70 128) rotate(-45) scale(1.5)"/>
+                        <use href="#leaf" transform="translate(230 128) rotate(45) scale(1.5)"/>
+                        <use href="#leaf" transform="translate(70 272) rotate(45) scale(1.5)"/>
+                        <use href="#leaf" transform="translate(230 272) rotate(-45) scale(1.5)"/>
+                        <use href="#rose" transform="translate(66 124) scale(0.4)"/>
+                        <use href="#rose" transform="translate(234 124) scale(0.4)"/>
+                        <use href="#rose" transform="translate(66 276) scale(0.4)"/>
+                        <use href="#rose" transform="translate(234 276) scale(0.4)"/>
+                    </g>
+                    <use href="#jasmine" transform="translate(150 84) scale(1)"/>
+                    <use href="#jasmine" transform="translate(150 316) scale(1)"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <div class="tatreez-band"></div>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title" data-i18n="contact.title">تواصل معنا</h2>
+        <p class="section-subtitle" data-i18n="contact.subtitle">اطلب من الموقع، أو راسلنا على إنستغرام</p>
+
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3 data-i18n="contact.info">معلومات التواصل</h3>
+
+                <div class="contact-item">
+                    <strong data-i18n="contact.ig">📷 إنستغرام</strong>
+                    <p><a class="ltr" href="https://www.instagram.com/leroyaleneedle/" target="_blank" rel="noopener">@leroyaleneedle</a></p>
+                </div>
+
+                <div class="contact-item">
+                    <strong data-i18n="contact.web">🌐 الموقع</strong>
+                    <p class="ltr">leroyaleneedle.ca</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong data-i18n="contact.order">💬 للطلب</strong>
+                    <p data-i18n="contact.order.text">أرسل لنا رسالة خاصة (DM) على إنستغرام وسنردّ عليك.</p>
+                </div>
+
+                <a class="btn-secondary" href="https://ig.me/m/leroyaleneedle" target="_blank" rel="noopener" data-i18n="contact.ig.btn">راسلنا على إنستغرام</a>
+            </div>
+
+            <div class="contact-form">
+                <h3 data-i18n="custom.title">طلب خاص</h3>
+                <p data-i18n="custom.text">عندك فكرة تصميم مختلفة؟ أرسل لنا وصفها وسنراجعها ونرد عليك بالسعر والتفاصيل قبل أي دفع.</p>
+                <button type="button" class="form-btn" id="customOrderBtn" data-i18n="custom.btn">أرسل طلب تصميم خاص</button>
+                <p class="form-hint" data-i18n="custom.hint">نراجع كل طلب أولاً، وبعد الموافقة فقط يصلك رابط الدفع.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="tatreez-band"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-arabic" data-i18n="footer.tagline">صُنع بحب… لكل العائلة</div>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-i18n="brand">لوروايال نيدل</h4>
+                <p data-i18n="footer.about">تطريز مخصص بالاسم لأجمل المناسبات. نحوّل الخيوط إلى هدايا لا تُنسى.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4 data-i18n="footer.links">روابط سريعة</h4>
+                <ul>
+                    <li><a href="#home" data-i18n="nav.home">الرئيسية</a></li>
+                    <li><a href="#gallery" data-i18n="nav.products">المنتجات</a></li>
+                    <li><a href="#heritage" data-i18n="nav.heritage">تراثنا</a></li>
+                    <li><a href="#how" data-i18n="nav.how">كيف تطلب</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">تواصل معنا</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4 data-i18n="footer.cats">الفئات</h4>
+                <ul id="footerCats"></ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p data-i18n="footer.copy">&copy; 2026 لوروايال نيدل. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="catalog.js"></script>
+    <script src="assets/i18n.js"></script>
+    <script src="assets/site-strings.js"></script>
+    <script src="assets/order-form.js"></script>
+    <script>
+        const IG_DM = 'https://ig.me/m/leroyaleneedle';
+        const { t } = LR;
+        const $ = id => document.getElementById(id);
+
+        // Shared with the order server (catalog.js). Edit products, prices and translations there.
+        const PRODUCTS = LR_CATALOG.PRODUCTS;
+        const CATEGORY_IDS = LR_CATALOG.CATEGORIES.map(c => c.id);
+        const catName = id => LR_CATALOG.categoryName(id, LR.lang);
+        const text = p => LR_CATALOG.productText(p, LR.lang);
+
+        const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+        // Normalise so that أ/إ/آ, ة/ه, ى/ي, Arabic diacritics and French accents don't affect search
+        const norm = s => s.toLowerCase()
+            .normalize('NFD')
+            .replace(/[̀-ͯ]/g, '')
+            .replace(/[ً-ٟـ]/g, '')
+            .replace(/[أإآٱ]/g, 'ا')
+            .replace(/ى/g, 'ي')
+            .replace(/ة/g, 'ه')
+            .trim();
+
+        // Search works in every language, whichever language the page is shown in.
+        const searchable = new Map(PRODUCTS.map(p => [p.id, norm([
+            p.name, p.desc, p.en, p.descEn, p.fr, p.descFr, p.tags,
+            ...LR_CATALOG.LANGS.map(l => LR_CATALOG.categoryName(p.cat, l))
+        ].join(' '))]));
+
+        const state = { q: '', cat: 'all', sort: 'default' };
+
+        function matches(p) {
+            if (state.cat !== 'all' && p.cat !== state.cat) return false;
+            const terms = norm(state.q).split(/\s+/).filter(Boolean).map(w => (w.length > 3 ? w.replace(/^ال/, '') : w));
+            const hay = searchable.get(p.id);
+            return terms.every(w => hay.includes(w));
+        }
+
+        function productCard(p) {
+            const x = text(p);
+            return `
+            <article class="product">
+                <div class="product-img" data-view="${p.id}">
+                    <span class="product-tag">${esc(catName(p.cat))}</span>
+                    <img src="images/${p.id}.jpg" alt="${esc(x.name)}" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <h3>${esc(x.name)}</h3>
+                    <p>${esc(x.desc)}</p>
+                    <div class="product-bottom">
+                        <div class="price-tag">${esc(t('currency_from'))} <span class="amount">$${p.price}</span></div>
+                        <button class="order-btn" data-order="${p.id}">${esc(t('js.order'))}</button>
+                    </div>
+                </div>
+            </article>`;
+        }
+
+        function render() {
+            const sorter = state.sort === 'asc' ? (a, b) => a.price - b.price
+                         : state.sort === 'desc' ? (a, b) => b.price - a.price
+                         : null;
+
+            const groups = CATEGORY_IDS.map(id => {
+                const items = PRODUCTS.filter(p => p.cat === id && matches(p));
+                if (sorter) items.sort(sorter);
+                return { id, items };
+            }).filter(g => g.items.length);
+
+            const total = groups.reduce((n, g) => n + g.items.length, 0);
+            const root = $('productsRoot');
+
+            if (!total) {
+                root.innerHTML = `
+                    <div class="no-results">
+                        <h3>${esc(t('js.no_results_title'))}</h3>
+                        <p>${esc(t('js.no_results_text'))}</p>
+                        <div class="btn-row">
+                            <button class="btn-secondary" id="resetSearch">${esc(t('js.show_all'))}</button>
+                            <button class="cta-btn" id="customFromEmpty">${esc(t('js.custom_design'))}</button>
+                        </div>
+                    </div>`;
+                $('resultInfo').textContent = t('js.no_results_info');
+                $('resetSearch').addEventListener('click', resetFilters);
+                $('customFromEmpty').addEventListener('click', () => LR.openOrderForm('custom'));
+                return;
+            }
+
+            root.innerHTML = groups.map(g => `
+                <div class="category-group">
+                    <h3 class="category-heading">${esc(catName(g.id))} <span class="count">${g.items.length}</span></h3>
+                    <div class="products-grid">${g.items.map(productCard).join('')}</div>
+                </div>`).join('');
+
+            const filtered = state.q.trim() || state.cat !== 'all';
+            $('resultInfo').textContent = filtered ? t('js.matching', { n: total }) : t('js.total', { n: total, c: groups.length });
+        }
+
+        function renderChips() {
+            const chips = [{ id: 'all', name: t('js.all'), n: PRODUCTS.length }]
+                .concat(CATEGORY_IDS.map(id => ({ id, name: catName(id), n: PRODUCTS.filter(p => p.cat === id).length })));
+            $('chips').innerHTML = chips.map(c => {
+                const first = PRODUCTS.find(p => p.cat === c.id);
+                const img = c.id === 'all' ? '' : `<img src="images/${first.id}.jpg" alt="" loading="lazy">`;
+                return `<button class="chip${state.cat === c.id ? ' active' : ''}" data-cat="${c.id}" role="tab" aria-selected="${state.cat === c.id}">${img}${esc(c.name)}<span class="count">${c.n}</span></button>`;
+            }).join('');
+        }
+
+        function renderFooterCats() {
+            $('footerCats').innerHTML = CATEGORY_IDS.map(id => `<li><a href="#gallery" data-footer-cat="${id}">${esc(catName(id))}</a></li>`).join('');
+        }
+
+        function resetFilters() {
+            state.q = '';
+            state.cat = 'all';
+            $('searchInput').value = '';
+            $('searchClear').classList.remove('visible');
+            renderChips();
+            render();
+        }
+
+        function orderProduct(id) {
+            LR.openOrderForm(id);
+        }
+
+        // --- Events ---
+        $('searchInput').addEventListener('input', e => {
+            state.q = e.target.value;
+            $('searchClear').classList.toggle('visible', !!state.q);
+            render();
+        });
+
+        $('searchClear').addEventListener('click', () => {
+            state.q = '';
+            $('searchInput').value = '';
+            $('searchClear').classList.remove('visible');
+            $('searchInput').focus();
+            render();
+        });
+
+        $('sortSelect').addEventListener('change', e => {
+            state.sort = e.target.value;
+            render();
+        });
+
+        $('chips').addEventListener('click', e => {
+            const chip = e.target.closest('.chip');
+            if (!chip) return;
+            state.cat = chip.dataset.cat;
+            renderChips();
+            render();
+        });
+
+        $('heroSearch').addEventListener('submit', e => {
+            e.preventDefault();
+            const q = $('heroSearchInput').value;
+            state.q = q;
+            state.cat = 'all';
+            $('searchInput').value = q;
+            $('searchClear').classList.toggle('visible', !!q);
+            renderChips();
+            render();
+            $('gallery').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        const viewer = $('viewer');
+        let viewedId = null;
+
+        function fillViewer() {
+            const p = PRODUCTS.find(x => x.id === viewedId);
+            if (!p) return;
+            const x = text(p);
+            $('viewerImg').src = `images/${p.id}.jpg`;
+            $('viewerImg').alt = x.name;
+            $('viewerCat').textContent = catName(p.cat);
+            $('viewerName').textContent = x.name;
+            $('viewerDesc').textContent = x.desc;
+            $('viewerPrice').innerHTML = `${esc(t('currency_from'))} <span class="amount">$${p.price}</span> CAD`;
+        }
+
+        $('productsRoot').addEventListener('click', e => {
+            const orderBtn = e.target.closest('[data-order]');
+            if (orderBtn) {
+                orderProduct(orderBtn.dataset.order);
+                return;
+            }
+            const view = e.target.closest('[data-view]');
+            if (view) {
+                viewedId = view.dataset.view;
+                fillViewer();
+                viewer.showModal();
+            }
+        });
+
+        $('viewerOrder').addEventListener('click', () => {
+            viewer.close();
+            orderProduct(viewedId);
+        });
+        $('viewerClose').addEventListener('click', () => viewer.close());
+        viewer.addEventListener('click', e => {
+            if (e.target === viewer) viewer.close();
+        });
+
+        $('footerCats').addEventListener('click', e => {
+            const a = e.target.closest('[data-footer-cat]');
+            if (!a) return;
+            state.cat = a.dataset.footerCat;
+            renderChips();
+            render();
+        });
+
+        $('customOrderBtn').addEventListener('click', () => LR.openOrderForm('custom'));
+
+        // --- Language ---
+        function applyStoreLanguage() {
+            document.title = t('site.title');
+            renderChips();
+            render();
+            renderFooterCats();
+            if (viewer.open) fillViewer();
+        }
+
+        $('langHost').append(LR.langSwitcher());
+        LR.onLang(applyStoreLanguage);
+        LR.applyPageLang();
+        applyStoreLanguage();
+    </script>
+</body>
+</html>
