@@ -50,13 +50,13 @@ module.exports = {
     UPLOAD_DIR: path.resolve(ROOT, env.UPLOAD_DIR || 'data/uploads'),
     MAX_UPLOAD_BYTES: (Number(env.MAX_UPLOAD_MB) || 6) * 1024 * 1024,
     S3: {
-        endpoint: (env.S3_ENDPOINT || '').replace(//+$/, ''),
+        endpoint: (env.S3_ENDPOINT || '').replace(/\/+$/, ''),
         region: env.S3_REGION || 'auto',
         bucket: env.S3_BUCKET || '',
         accessKeyId: env.S3_ACCESS_KEY_ID || '',
         secretAccessKey: env.S3_SECRET_ACCESS_KEY || '',
-        publicUrl: (env.S3_PUBLIC_URL || '').replace(//+$/, ''),
-        prefix: (env.S3_PREFIX || 'products/').replace(/^/+/, '')
+        publicUrl: (env.S3_PUBLIC_URL || '').replace(/\/+$/, ''),
+        prefix: (env.S3_PREFIX || 'products/').replace(/^\/+/, '')
     },
 
     SESSION_DAYS: 7

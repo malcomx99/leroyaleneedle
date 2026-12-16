@@ -1,13 +1,13 @@
 /*
- * LeRoyale Needle – STARTING catalog.
+ * LeRoyale Needle – product catalog and customization fields.
  *
- * This file is only used ONCE: the first time the server starts with an empty database it copies
- * these categories, products and customization fields into the database. After that the
- * owner edits everything from the admin dashboard (/admin) and this file is no longer read.
- * (To start over, delete data/leroyale.db before starting the server.)
+ * Shared by the storefront (browser, window.LR_CATALOG) and the order server
+ * (Node, require('./catalog.js')). The server uses it to validate orders and to
+ * compute prices, so the browser is never trusted for prices.
  *
- * Languages: ar (name/desc), en (en/descEn), fr (fr/descFr). Prices are CAD "starting from".
- * Photos for these starting products live in images/<id>.jpg.
+ * Languages: ar (name/desc), en (en/descEn), fr (fr/descFr).
+ * Prices are CAD and mean "starting from"; the owner sets the final price when
+ * approving an order. Photos live in images/<id>.jpg.
  */
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
